@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechStore | متجر اللابتوبات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem("techstore.theme") || "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-page="store">
+  <div class="circuit-bg"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap nav">
+      <a class="logo" href="#home" aria-label="TechStore">
+        <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="6" y="8" width="36" height="24" rx="3" stroke="#00f2fe" stroke-width="2" />
+          <path d="M2 36h44l-4 5H6l-4-5Z" fill="#00f2fe" opacity=".85" />
+          <path d="M14 16h8M14 21h14M14 26h5" stroke="#00f2fe" stroke-width="1.6" stroke-linecap="round" />
+          <circle cx="33" cy="24" r="3.2" stroke="#ffcf5a" stroke-width="1.6" />
+        </svg>
+        <span class="logo-text">
+          <b>TechStore</b>
+          <span>لخدمات الكمبيوتر واللاب توب</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">الرئيسية</a>
+        <a href="#products">الأجهزة</a>
+        <a href="#why">لماذا نحن</a>
+        <a href="admin.html">لوحة الأدمن</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-utility">
+          <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع النهاري"
+            title="تغيير الوضع">
+            <span id="themeIcon">☀️</span>
+          </button>
+          <button class="icon-btn lang-toggle" id="langToggle" type="button" aria-label="Switch language"
+            title="Switch language">EN</button>
+          <a class="icon-btn whatsapp-btn" href="https://wa.me/201065215561" target="_blank" rel="noopener"
+            title="واتساب" aria-label="واتساب">
+            <span>☎</span>
+          </a>
+        </div>
+        <button class="icon-btn burger" id="burgerBtn" aria-label="فتح القائمة" title="القائمة">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="terminal-line"><span class="dot"></span><span id="bootText">جاري تشغيل كتالوج الأجهزة...</span>
+          </div>
+          <h1>لابتوبات أصلية ومجربة لكل مهمة: بزنس، جيمنج، ووركستيشن.</h1>
+          <p>اختر جهازك من كتالوج TechStore، راجع المخزون المتاح لحظياً، وأرسل طلبك مباشرة عبر واتساب.</p>
+          <div class="hero-actions">
+            <a href="#products" class="btn-primary">تصفح الأجهزة المتاحة</a>
+            <a href="#contact" class="btn-ghost">بيانات التواصل</a>
+          </div>
+        </div>
+        <div class="hero-panel" aria-label="إحصائيات سريعة">
+          <div>
+            <span>إجمالي الأجهزة</span>
+            <b id="heroProductCount">0</b>
+          </div>
+          <div>
+            <span>المخزون المتاح</span>
+            <b id="heroStockCount">0</b>
+          </div>
+          <div>
+            <span>قيمة البضاعة</span>
+            <b id="heroStockValue">0</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">// الكتالوج</span>
+          <h2>اختر الفئة المناسبة لاستخدامك</h2>
+        </div>
+
+        <div class="filters" id="filters" aria-label="فلترة المنتجات">
+          <button class="filter-btn active" data-filter="all">الكل</button>
+          <button class="filter-btn" data-filter="business">بزنس</button>
+          <button class="filter-btn" data-filter="gaming">جيمنج</button>
+          <button class="filter-btn" data-filter="workstation">وركستيشن</button>
+        </div>
+
+        <div class="grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">// لماذا TechStore </span>
+          <h2>خدمة فنية حقيقية، مش بيع بس</h2>
+        </div>
+        <div class="why">
+          <article class="why-item">
+            <div class="ic">✓</div>
+            <h3>فحص كامل قبل البيع</h3>
+            <p>كل جهاز يمر على فحص للبطارية، الشاشة، الأداء، والمنافذ قبل التسليم.</p>
+          </article>
+          <article class="why-item">
+            <div class="ic">⚙</div>
+            <h3>صيانة ودعم بعد البيع</h3>
+            <p>متابعة فنية ومساعدة في التعريفات والبرامج بعد الاستلام.</p>
+          </article>
+          <article class="why-item">
+            <div class="ic">£</div>
+            <h3>أسعار واضحة</h3>
+            <p>السعر المكتوب هو السعر النهائي، ويمكنك التواصل معنا لأي استفسار.</p>
+          </article>
+          <article class="why-item">
+            <div class="ic">↗</div>
+            <h3>طلب سريع عبر واتساب</h3>
+            <p>حدد الجهاز والكمية، ثم أرسل الطلب في ثوان.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="logo footer-logo" href="#home">
+          <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect x="6" y="8" width="36" height="24" rx="3" stroke="#00f2fe" stroke-width="2" />
+            <path d="M2 36h44l-4 5H6l-4-5Z" fill="#00f2fe" opacity=".85" />
+            <path d="M14 16h8M14 21h14M14 26h5" stroke="#00f2fe" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span class="logo-text">
+            <b>TechStore</b>
+            <span>لخدمات الكمبيوتر واللاب توب</span>
+          </span>
+        </a>
+        <p>وجهتك الموثوقة لأجهزة اللاب توب الأصلية والمجرّبة، بأفضل الأسعار وضمان حقيقي.</p>
+      </div>
+      <div>
+        <h3>تواصل معنا</h3>
+        <p>01065215561</p>
+        <a href="https://wa.me/201065215561" target="_blank" rel="noopener">واتساب مباشر</a>
+      </div>
+      <div>
+        <h3>العنوان</h3>
+        <p> القاهرة.مصر </p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 TechStore</span>
+      <span>جميع الحقوق محفوظة</span>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <button class="modal-close" id="modalClose" aria-label="إغلاق" title="إغلاق">×</button>
+      <div class="modal-gallery">
+        <div class="gallery-track" id="galleryTrack"></div>
+        <button class="gallery-nav prev" id="galPrev" aria-label="الصورة السابقة" title="السابق">›</button>
+        <button class="gallery-nav next" id="galNext" aria-label="الصورة التالية" title="التالي">‹</button>
+        <div class="gallery-dots" id="galDots"></div>
+      </div>
+      <div class="modal-info">
+        <div>
+          <span class="cat-tag" id="modalCat">// فئة</span>
+          <h2 id="modalName">اسم الجهاز</h2>
+        </div>
+        <p class="stock-line" id="modalStockLine"></p>
+        <div class="modal-specs" id="modalSpecs"></div>
+        <div class="modal-bottom">
+          <div class="modal-qty-row">
+            <span>الكمية</span>
+            <div class="qty-control">
+              <button class="qty-btn" id="modalMinus" aria-label="تقليل الكمية">−</button>
+              <span class="qty-value" id="modalQtyValue">1</span>
+              <button class="qty-btn" id="modalPlus" aria-label="زيادة الكمية">+</button>
+            </div>
+          </div>
+          <div class="modal-total">
+            <span>السعر الإجمالي</span>
+            <b id="modalTotal">0 جنيه</b>
+          </div>
+          <a class="btn-whatsapp" id="modalWhatsapp" target="_blank" rel="noopener">تأكيد الطلب عبر واتساب</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="float-wa" href="https://wa.me/201065215561" target="_blank" rel="noopener" aria-label="تواصل واتساب">☎</a>
+
+  <script src="store.js"></script>
+</body>
+
+</html>

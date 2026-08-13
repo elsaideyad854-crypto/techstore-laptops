@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة أدمن | TechStore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem("techstore.theme") || "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Admin access gate: dashboard stays hidden until the passcode is entered.
+       This is a light client-side deterrent (not real server-side security) —
+       change ADMIN_PASSCODE in the script below to whatever you like. */
+    body[data-page="admin"] .admin-sidebar,
+    body[data-page="admin"] .admin-shell { display: none; }
+    body[data-page="admin"][data-unlocked="1"] .admin-sidebar { display: block; }
+    body[data-page="admin"][data-unlocked="1"] .admin-shell { display: grid; }
+    .admin-lock {
+      grid-column: 1 / -1;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    body[data-page="admin"][data-unlocked="1"] .admin-lock { display: none; }
+    .admin-lock-box {
+      width: min(360px, 100%);
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--surface) 78%, transparent);
+      box-shadow: 0 22px 60px -48px #000;
+    }
+    .admin-lock-box h1 { font-size: 20px; }
+    .admin-lock-box p { color: var(--text-dim); font-size: 13px; }
+    .admin-lock-error { color: var(--red); font-size: 13px; min-height: 18px; }
+  </style>
+</head>
+<body data-page="admin">
+  <div class="circuit-bg"></div>
+
+  <section class="admin-lock" id="adminLock">
+    <form class="admin-lock-box" id="adminLockForm">
+      <span class="eyebrow">// Restricted</span>
+      <h1>دخول لوحة التحكم</h1>
+      <p>هذه الصفحة مخصصة لإدارة المتجر فقط. برجاء إدخال كلمة المرور للمتابعة.</p>
+      <input id="adminLockInput" type="password" placeholder="كلمة المرور" autocomplete="current-password" required>
+      <button class="btn-primary" type="submit">دخول</button>
+      <span class="admin-lock-error" id="adminLockError"></span>
+    </form>
+  </section>
+
+  <script>
+    (function () {
+      // Change this to set your own admin passcode.
+      var ADMIN_PASSCODE = "1234";
+      var SESSION_KEY = "techstore.admin.unlocked";
+
+      function unlock() {
+        document.body.setAttribute("data-unlocked", "1");
+        sessionStorage.setItem(SESSION_KEY, "1");
+      }
+
+      if (sessionStorage.getItem(SESSION_KEY) === "1") unlock();
+
+      document.addEventListener("DOMContentLoaded", function () {
+        var form = document.getElementById("adminLockForm");
+        var input = document.getElementById("adminLockInput");
+        var error = document.getElementById("adminLockError");
+        if (!form) return;
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (input.value === ADMIN_PASSCODE) {
+            unlock();
+          } else {
+            error.textContent = "كلمة المرور غير صحيحة";
+            input.value = "";
+            input.focus();
+          }
+        });
+      });
+    })();
+  </script>
+
+  <aside class="admin-sidebar">
+    <a class="logo" href="index.html">
+      <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect x="6" y="8" width="36" height="24" rx="3" stroke="#00f2fe" stroke-width="2"/>
+        <path d="M2 36h44l-4 5H6l-4-5Z" fill="#00f2fe" opacity=".85"/>
+        <path d="M14 16h8M14 21h14M14 26h5" stroke="#00f2fe" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-text">
+        <b>TechStore</b>
+        <span>Admin Control</span>
+      </span>
+    </a>
+    <nav class="admin-nav">
+      <a href="#overview">نظرة عامة</a>
+      <a href="#productsAdmin">إدارة المنتجات</a>
+      <a href="#analytics">تحليلات الزوار</a>
+      <a href="index.html">عرض المتجر</a>
+    </nav>
+  </aside>
+
+  <main class="admin-shell">
+    <section class="admin-topbar">
+      <div>
+        <span class="eyebrow">// Dashboard</span>
+        <h1>لوحة تحكم المتجر</h1>
+      </div>
+      <div class="admin-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع النهاري" title="تغيير الوضع">
+          <span id="themeIcon">☀️</span>
+        </button>
+        <button class="icon-btn lang-toggle" id="langToggle" type="button" aria-label="Switch language" title="Switch language">EN</button>
+        <button class="btn-ghost" id="exportBtn">تصدير JSON</button>
+        <button class="btn-ghost danger-outline" id="resetBtn">استعادة البيانات الأساسية</button>
+      </div>
+    </section>
+
+    <section class="metric-grid" id="overview">
+      <article class="metric-card">
+        <span>إجمالي المنتجات</span>
+        <b id="metricProducts">0</b>
+      </article>
+      <article class="metric-card">
+        <span>إجمالي المخزون</span>
+        <b id="metricStock">0</b>
+      </article>
+      <article class="metric-card">
+        <span>قيمة البضاعة المتاحة</span>
+        <b id="metricValue">0</b>
+      </article>
+      <article class="metric-card">
+        <span>منتجات قريبة من النفاد</span>
+        <b id="metricLowStock">0</b>
+      </article>
+    </section>
+
+    <section class="admin-grid">
+      <article class="admin-panel" id="productsAdmin">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">// CRUD</span>
+            <h2 id="formTitle">إضافة لابتوب جديد</h2>
+          </div>
+          <button class="icon-btn" id="clearFormBtn" title="تفريغ النموذج" aria-label="تفريغ النموذج">＋</button>
+        </div>
+
+        <form class="product-form" id="productForm">
+          <input type="hidden" id="productId">
+          <label>
+            اسم الجهاز
+            <input id="productName" type="text" required placeholder="مثال: HP Victus 15">
+          </label>
+          <label>
+            الفئة
+            <select id="productCategory" required>
+              <option value="business">بزنس</option>
+              <option value="gaming">جيمنج</option>
+              <option value="workstation">وركستيشن</option>
+            </select>
+          </label>
+          <label>
+            السعر
+            <input id="productPrice" type="number" min="0" step="1" required placeholder="15000">
+          </label>
+          <label>
+            عدد المخزون
+            <input id="productStock" type="number" min="0" step="1" required placeholder="3">
+          </label>
+          <label class="wide">
+            الصور
+            <input id="productImages" type="text" required placeholder="images/hp435_1.jpg, images/hp435_2.jpg">
+          </label>
+          <label class="wide">
+            المواصفات
+            <textarea id="productSpecs" required rows="6" placeholder="المعالج: Ryzen 7 Pro 5850U&#10;الذاكرة: 16 GB RAM&#10;التخزين: 256 GB SSD"></textarea>
+          </label>
+          <div class="form-actions wide">
+            <button class="btn-primary" type="submit" id="saveProductBtn">حفظ المنتج</button>
+            <button class="btn-ghost" type="button" id="cancelEditBtn">إلغاء التعديل</button>
+          </div>
+        </form>
+      </article>
+
+      <article class="admin-panel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">// Stock Alerts</span>
+            <h2>تنبيهات المخزون</h2>
+          </div>
+        </div>
+        <div class="alert-list" id="lowStockList"></div>
+      </article>
+    </section>
+
+    <section class="admin-panel">
+      <div class="panel-head">
+        <div>
+          <span class="eyebrow">// Inventory</span>
+          <h2>قائمة المنتجات</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>المنتج</th>
+              <th>الفئة</th>
+              <th>السعر</th>
+              <th>المخزون</th>
+              <th>قيمة المخزون</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="productsTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="analytics">
+      <div class="panel-head">
+        <div>
+          <span class="eyebrow">// Analytics</span>
+          <h2>أكثر اللابتوبات مشاهدة واهتماماً</h2>
+        </div>
+      </div>
+      <div class="analytics-grid">
+        <div>
+          <h3>الأكثر مشاهدة</h3>
+          <div class="rank-list" id="viewRank"></div>
+        </div>
+        <div>
+          <h3>الأكثر اهتماماً</h3>
+          <div class="rank-list" id="interestRank"></div>
+        </div>
+        <div>
+          <h3>أفضل الفئات</h3>
+          <div class="rank-list" id="categoryRank"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="store.js"></script>
+</body>
+</html>
